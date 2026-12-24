@@ -1,81 +1,69 @@
 Caves of Qud Glide
 ==================
 
-Smooth, interpolated movement for `Caves of Qud <https://www.cavesofqud.com/>`_.
-
-Normally, creatures in Caves of Qud jump from one tile to the next. With this mod they glide
-there instead, and so does the camera. It is purely visual: turns, speed, combat and every other
-game rule work exactly as before.
+Interpolated tile movement for `Caves of Qud <https://www.cavesofqud.com/>`_. Creatures and the
+camera slide between tiles instead of jumping. Display only; game rules are unchanged.
 
 How it works
 ------------
 
-The game still moves a creature a whole tile at a time. The mod only changes what you see in
-between.
+The game still moves everything a whole tile at a time. Before each map render, the mod compares
+every object's cell with its cell at the previous render. If a visible object moved, the mod sets
+``Render.Visible`` to false during map renders and draws its own sprite of the object instead. The
+sprite's position is linearly interpolated on every Unity frame::
 
-1. **Notice the move.** Each time the game draws the map, the mod compares where every visible
-   creature is with where it was last time.
-2. **Hide the original.** While a creature is gliding, the mod keeps it out of the normal map
-   drawing, so you don't see it twice.
-3. **Draw it in between.** The mod draws its own copy of the creature and repositions it on every
-   screen frame. The position is linearly interpolated from the old tile to the new one::
+    position = from + (to - from) * (elapsed / duration)
 
-       position = from + (to - from) * (elapsed time / glide time)
+When the move finishes, the sprite is removed and the game draws the object again.
 
-4. **Hand it back.** When the glide ends, the mod's copy goes away and the game draws the
-   creature normally again.
+If an object moves again before the last move finishes, the new one starts from the sprite's current
+position and goes through the tiles it hasn't reached yet. The duration shrinks to the time between
+moves, with a floor of 50 ms, so held-direction walking doesn't stop at each tile.
 
-If you move again before a glide has finished, the next glide starts from wherever the creature
-appears at that moment, not from the tile. It passes through the tiles still ahead of it, and
-speeds up to match how fast you are pressing keys, so holding down a direction looks like one
-continuous motion.
+A two-tile move is split into two steps. Anything longer, such as a teleport, isn't interpolated.
 
-Only single-tile steps glide. Teleports and other long jumps still happen instantly.
+There are no Harmony patches. The mod uses the game's before-render event and after-render callback,
+plus reflection on one private field (``ImposterManager.extraPool``) to tell when a rendered frame
+reaches the screen.
 
-What else it smooths
---------------------
+Other effects
+-------------
 
-* **Camera:** camera moves glide.
-* **Map changes:** walking off the edge of a map scrolls to the next one.
-* **Fog of war:** changes in what you can see fade in and out.
-* **Facing:** creatures turn left or right as they walk.
+* The camera is interpolated too. Jumps of more than 6 tiles cut.
+* Walking off a map edge scrolls to the next map.
+* Fog of war and line of sight changes fade.
+* Creatures face left or right as they walk.
 
 Install
 -------
 
-The mod was built on macOS. It has not been tested on Windows or Linux.
+Only tested on macOS.
 
-**On a Mac:** quit the game, then run this from the repository folder::
+Copy ``mod/QudGlide`` into the ``Mods`` folder in your Caves of Qud save folder. On a Mac,
+``scripts/install.sh`` does this; quit the game first.
 
-    scripts/install.sh
-
-**By hand:** copy the ``mod/QudGlide`` folder into the ``Mods`` folder inside your Caves of Qud
-save folder.
-
-Then, in the game, open Options > Mods, turn on mods and "Allow scripting mods", and restart. The
-mod is listed as "Glide: Smooth Tile Movement".
+In the game, open Options > Mods, turn on mods and "Allow scripting mods", and restart. The mod is
+listed as "Glide: Smooth Tile Movement".
 
 Options
 -------
 
-In the game, under Options > Smooth Movement:
+Under Options > Smooth Movement:
 
-* **Smooth movement:** turns creature gliding on or off.
-* **Glide speed:** time per tile, from 150 ms (the default) to 400 ms. The presets are named after
-  Space Station 13 movement speeds.
-* **Diagonal timing:** diagonal steps take about 1.41 times as long.
-* **Only glide the player:** everyone else moves the normal way.
-* **Smooth camera**, **Face movement direction** and **Fade fog of war:** each can be turned off.
-* **Map change transition:** off, fast, normal or slow.
+* Smooth movement: turns the whole mod on or off.
+* Glide speed: 150 ms (default) to 400 ms per tile. The presets are Space Station 13 speeds.
+* SS13 diagonal timing: diagonal steps take 1.41x as long, rounded down to a multiple of 50 ms
+  (200 ms at the default speed).
+* Only glide the player.
+* Smooth camera, facing and fog fade: on or off.
+* Map change transition: off, 200, 300 (default) or 450 ms.
 
 Code layout
 -----------
 
-* ``mod/QudGlide/Core``: the timing and interpolation. It doesn't depend on the game, so it can be
-  tested without it.
-* ``mod/QudGlide/Adapter``: connects that to the game and draws the sprites.
-* ``tests``: simulator tests for the movement. ``scripts/verify.sh`` runs them and needs the .NET
-  SDK.
+* ``mod/QudGlide/Core``: timing and interpolation. No game dependency.
+* ``mod/QudGlide/Adapter``: game hooks and sprites.
+* ``tests``: tests that run without the game. ``scripts/verify.sh`` runs them and needs the .NET SDK.
 
 License
 -------
