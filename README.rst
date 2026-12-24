@@ -4,6 +4,29 @@ Caves of Qud Glide
 Interpolated tile movement for `Caves of Qud <https://www.cavesofqud.com/>`_. Creatures and the
 camera slide between tiles instead of jumping. Display only; game rules are unchanged.
 
+The same walk with the mod off and on:
+
+.. image:: media/off-vs-on.webp
+   :alt: The same walk side by side, mod off on the left and mod on on the right
+
+Holding a direction:
+
+.. image:: media/held-direction.webp
+   :alt: Walking with a direction held down, mod on
+
+Creatures moving nearby:
+
+.. image:: media/creatures.webp
+   :alt: Creatures moving around the player, mod on
+
+Crossing a map edge:
+
+.. image:: media/map-edge.webp
+   :alt: Walking off the edge of one map onto the next, mod on
+
+The clips play at real speed and were recorded at about 30 frames per second. The walking is
+scripted, and the creatures were spawned for the clip.
+
 How it works
 ------------
 
