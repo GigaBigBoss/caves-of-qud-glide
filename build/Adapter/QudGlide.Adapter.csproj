@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>CS1701;CS1702;MSB3277</NoWarn>
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>    <NoCompilerStandardLib>true</NoCompilerStandardLib>
+    <AssemblyName>QudGlide.Adapter</AssemblyName>
+    <QudManaged Condition="'$(QudManaged)' == ''">$(HOME)/Library/Application Support/Steam/steamapps/common/Caves of Qud/CoQ.app/Contents/Resources/Data/Managed</QudManaged>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../mod/QudGlide/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(QudManaged)/*.dll" Private="false" />
+  </ItemGroup>
+</Project>

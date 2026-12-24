@@ -1,0 +1,8 @@
+{
+  "targets": [
+    { "type": "QudGlide.Core.GlideEngine", "method": "NotifyMove", "params": ["System.Int64", "QudGlide.Core.GridPos", "QudGlide.Core.GridPos", "System.Boolean", "System.Double"] },
+    { "type": "QudGlide.Core.GlideEngine", "method": "Tick" },
+    { "type": "QudGlide.Core.GlideEngine", "method": "DoesNotExist" },
+    { "type": "QudGlide.Core.GlideEngine", "method": "Tick", "params": ["System.Single"] }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "ID": "QudGlideAutotest",
+  "Title": "Glide autotest driver (sandbox only)",
+  "Description": "Starts a Quickstart game, walks around, and quits. Only for automated testing in a sandbox save folder.",
+  "Version": "0.1.0"
+}

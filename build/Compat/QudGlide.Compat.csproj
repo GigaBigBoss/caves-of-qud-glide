@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>QudGlide.Compat</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../mod/QudGlide/Core/**/*.cs" />
+  </ItemGroup>
+</Project>

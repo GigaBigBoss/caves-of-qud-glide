@@ -1,0 +1,7 @@
+{
+  "ID": "QudGlide",
+  "Title": "Glide: Smooth Tile Movement",
+  "Description": "Creatures glide between tiles instead of snapping. Purely visual; game rules are untouched. Options under Smooth Movement.",
+  "Version": "0.2.0",
+  "Tags": ["UI", "Graphics"]
+}

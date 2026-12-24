@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option ID="OptionQudGlideEnabled" DisplayText="Smooth movement: creatures glide between tiles" Category="Smooth Movement" Type="Checkbox" Default="Yes"></option>
+  <option ID="OptionQudGlideSpeed" DisplayText="Glide speed (SS13 movement delay per tile)" Category="Smooth Movement" Type="Combo" Values="tgstation run 150ms,BeeStation sprint 170ms,BeeStation run 230ms,BeeStation walk 350ms,tgstation walk 400ms" Default="tgstation run 150ms"></option>
+  <option ID="OptionQudGlideDiagonal" DisplayText="SS13 diagonal timing (diagonal steps take 1.41x longer)" Category="Smooth Movement" Type="Checkbox" Default="Yes"></option>
+  <option ID="OptionQudGlidePlayerOnly" DisplayText="Only glide the player" Category="Smooth Movement" Type="Checkbox" Default="No"></option>
+  <option ID="OptionQudGlideCamera" DisplayText="Smooth camera (every camera move glides)" Category="Smooth Movement" Type="Checkbox" Default="Yes"></option>
+  <option ID="OptionQudGlideFacing" DisplayText="Face movement direction (SS13 style: creatures turn left or right as they walk)" Category="Smooth Movement" Type="Checkbox" Default="Yes"></option>
+  <option ID="OptionQudGlideFog" DisplayText="Fade fog of war and line of sight changes" Category="Smooth Movement" Type="Checkbox" Default="Yes"></option>
+  <option ID="OptionQudGlideZone" DisplayText="Map change transition (scroll to the next map)" Category="Smooth Movement" Type="Combo" Values="Off,Fast 200ms,Normal 300ms,Slow 450ms" Default="Normal 300ms"></option>
+  <option ID="OptionQudGlideTelemetry" DisplayText="Write glide telemetry file (for testing)" Category="Smooth Movement" Type="Checkbox" Default="No"></option>
+</options>
